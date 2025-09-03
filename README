@@ -1,0 +1,31 @@
+Jogo da Cobrinha (Snake) no terminal usando curses.
+
+Controles:
+  - Setas do teclado ou WASD para mover.
+  - P para pausar/resumir.
+  - R para reiniciar após Game Over.
+  - Q para sair do jogo.
+
+Como executar:
+  python3 /mnt/data/snake_terminal.py
+
+Observação (Windows):
+  No Windows, instale a biblioteca de compatibilidade para curses:
+    pip install windows-curses
+
+Descrição do algoritmo (resumo):
+  1. Inicializa a janela do terminal (curses) e configura a área de jogo com borda.
+  2. Cria a cobrinha como lista de coordenadas (y, x), com a cabeça no índice 0.
+  3. Posiciona uma "maçã" (food) em uma célula aleatória que não esteja ocupada pela cobra.
+  4. Loop principal:
+     - Lê a tecla do jogador (não bloqueante) e atualiza a direção (impedindo inversão imediata).
+     - Calcula nova posição da cabeça, verifica colisões (parede ou próprio corpo).
+     - Se colidiu: mostra tela de Game Over e espera R (reiniciar) ou Q (sair).
+     - Se comeu a maçã: aumenta o score, aumenta o tamanho (não remove a cauda) e reposiciona a maçã;
+       a cada N maçãs a velocidade aumenta (delay diminui).
+     - Caso contrário: move a cobra removendo a cauda.
+     - Desenha a cobra, a maçã e o placar na janela.
+  5. Finaliza o curses ao sair.
+
+O código abaixo é autônomo e pronto para uso.
+
